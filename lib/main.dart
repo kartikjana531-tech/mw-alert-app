@@ -40,10 +40,9 @@ class _AlertHomePageState extends State<AlertHomePage> {
   String _status = "অ্যালার্ট চালু আছে (Listening...)";
   bool _notificationsEnabled = true;
 
-  // নমুনা লাইভ জব তালিকা (পরে Firebase থেকে স্বয়ংক্রিয়ভাবে আপডেট হবে)
-final List> _sampleJobs = [
-  
-  5  {
+  // নমুনা লাইভ জব তালিকা
+  final _sampleJobs = const [
+    {
       "title": "TTV - YouTube: Subscribe + Watch",
       "pay": "\$0.10",
       "time": "এইমাত্র"
@@ -119,7 +118,9 @@ final List> _sampleJobs = [
                   _notificationsEnabled
                       ? Icons.notifications_active
                       : Icons.notifications_off,
-                  color: _notificationsEnabled ? Colors.green[800] : Colors.red[800],
+                  color: _notificationsEnabled
+                      ? Colors.green[800]
+                      : Colors.red[800],
                 ),
                 const SizedBox(width: 10),
                 Expanded(
@@ -149,15 +150,15 @@ final List> _sampleJobs = [
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: ListTile(
-                    leading: CircleAvatar(
-                      backgroundColor: const Color(0xFF0F172A),
-                      child: const Icon(Icons.work, color: Colors.amber),
+                    leading: const CircleAvatar(
+                      backgroundColor: Color(0xFF0F172A),
+                      child: Icon(Icons.work, color: Colors.amber),
                     ),
                     title: Text(
-                      job["title"]!,
+                      job["title"] ?? "",
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    subtitle: Text("সময়: ${job["time"]}"),
+                    subtitle: Text("সময়: ${job["time"] ?? ""}"),
                     trailing: Container(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 6),
@@ -166,7 +167,7 @@ final List> _sampleJobs = [
                         borderRadius: BorderRadius.circular(8),
                       ),
                       child: Text(
-                        job["pay"]!,
+                        job["pay"] ?? "",
                         style: TextStyle(
                           color: Colors.green[900],
                           fontWeight: FontWeight.bold,

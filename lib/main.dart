@@ -41,8 +41,9 @@ class _AlertHomePageState extends State<AlertHomePage> {
   bool _notificationsEnabled = true;
 
   // নমুনা লাইভ জব তালিকা (পরে Firebase থেকে স্বয়ংক্রিয়ভাবে আপডেট হবে)
-  final List> _sampleJobs = [
-    {
+final List> _sampleJobs = [
+  
+  5  {
       "title": "TTV - YouTube: Subscribe + Watch",
       "pay": "\$0.10",
       "time": "এইমাত্র"

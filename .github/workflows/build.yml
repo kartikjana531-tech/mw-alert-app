@@ -1,1 +1,63 @@
 
+
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Initialize Flutter Project & Force Upgrade AGP/Kotlin
+        run: |
+          flutter create --org com.stockwealth --project-name mw_alert .
+          flutter pub add firebase_core firebase_messaging
+          mkdir -p android/app
+          cp google-services.json android/app/google-services.json
+          # Force minSdk = 23
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle 2>/dev/null || true
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle 2>/dev/null || true
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle.kts 2>/dev/null || true
+          # Force AGP 8.7.0 & Kotlin 2.1.0
+          sed -i -E 's/id "com\.android\.application" version "[^"]+"/id "com.android.application" version "8.7.0"/g' android/settings.gradle 2>/dev/null || true
+          sed -i -E 's/id "org\.jetbrains\.kotlin\.android" version "[^"]+"/id "org.jetbrains.kotlin.android" version "2.1.0"/g' android/settings.gradle 2>/dev/null || true
+          sed -i -E 's/7\.3\.0/8.7.0/g' android/settings.gradle 2>/dev/null || true
+          sed -i -E 's/7\.3\.0/8.7.0/g' android/build.gradle 2>/dev/null || true
+          # Google Maven Mirror
+          mkdir -p ~/.gradle
+          cat << 'EOF' > ~/.gradle/init.gradle
+          allprojects {
+              repositories {
+                  maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+                  google()
+                  mavenCentral()
+              }
+          }
+          EOF
+
+      - name: Build Debug APK
+        run: flutter build apk --debug --no-tree-shake-icons
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: MW-Alert-App
+          path: build/app/outputs/flutter-apk/app-debug.apk

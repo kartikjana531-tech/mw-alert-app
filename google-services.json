@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "170419410620",
+    "project_id": "mw-alart-app",
+    "storage_bucket": "mw-alart-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:170419410620:android:405a8a3a28833eb311a2b9",
+        "android_client_info": {
+          "package_name": "com.stockwealth.mwalert"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDWFdeW7LasMhQkRAh2uGd2DNzsi_mJlhQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

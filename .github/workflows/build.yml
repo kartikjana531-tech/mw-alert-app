@@ -30,6 +30,8 @@ jobs:
           flutter pub add firebase_core firebase_messaging
           mkdir -p android/app
           cp google-services.json android/app/google-services.json
+          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/g' android/app/build.gradle
+          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/g' android/app/build.gradle
 
       - name: Build Debug APK
         run: flutter build apk --debug
@@ -39,4 +41,3 @@ jobs:
         with:
           name: MW-Alert-App
           path: build/app/outputs/flutter-apk/app-debug.apk
-          
